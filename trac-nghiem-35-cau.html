@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm Định Hướng Nghề Nghiệp</title>
+  <meta name="description"
+    content="Khám phá định hướng nghề nghiệp phù hợp với bản thân qua 35 câu hỏi trắc nghiệm khoa học.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --accent: #ec4899;
+      --accent2: #f59e0b;
+      --surface: #ffffff;
+      --surface2: #f8faff;
+      --border: #e0e7ff;
+      --text: #1e1b4b;
+      --text-secondary: #6b7280;
+      --radius: 16px;
+      --shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4c1d95 70%, #701a75 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 16px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated background blobs */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #6366f1, transparent);
+      top: -200px;
+      left: -200px;
+      animation: floatBlob 8s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #ec4899, transparent);
+      bottom: -150px;
+      right: -150px;
+      animation: floatBlob 10s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatBlob {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(40px, 30px) scale(1.1);
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 28px;
+      box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(20px);
+    }
+
+    /* ---- HEADER ---- */
+    .header {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      padding: 32px 36px 28px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 20px;
+      font-size: 0.88rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .header-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ---- PROGRESS ---- */
+    .progress-wrap {
+      padding: 0 36px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .progress-pct {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e0e7ff;
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      border-radius: 100px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 20px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 100px;
+      animation: shimmer 1.5s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+
+      0%,
+      100% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Step dots */
+    .step-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c7d2fe;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .step-dot.active {
+      background: var(--primary);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    .step-dot.done {
+      background: #a5b4fc;
+    }
+
+    /* ---- QUESTION AREA ---- */
+    .question-area {
+      padding: 32px 36px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+      padding: 5px 14px;
+      background: #eef2ff;
+      border-radius: 100px;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .q-item {
+      background: var(--surface2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.4s forwards;
+    }
+
+    .q-item.answered {
+      border-color: #a5b4fc;
+      background: #fafbff;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .q-item:nth-child(1) {
+      animation-delay: 0.05s;
+    }
+
+    .q-item:nth-child(2) {
+      animation-delay: 0.10s;
+    }
+
+    .q-item:nth-child(3) {
+      animation-delay: 0.15s;
+    }
+
+    .q-item:nth-child(4) {
+      animation-delay: 0.20s;
+    }
+
+    .q-item:nth-child(5) {
+      animation-delay: 0.25s;
+    }
+
+    .q-item:nth-child(6) {
+      animation-delay: 0.30s;
+    }
+
+    .q-item:nth-child(7) {
+      animation-delay: 0.35s;
+    }
+
+    .q-item:nth-child(8) {
+      animation-delay: 0.38s;
+    }
+
+    .q-item:nth-child(9) {
+      animation-delay: 0.41s;
+    }
+
+    .q-item:nth-child(10) {
+      animation-delay: 0.44s;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 4px;
+    }
+
+    .options-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .opt-label {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      border: 2px solid #e0e7ff;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: left;
+      position: relative;
+      user-select: none;
+      background: white;
+    }
+
+    .opt-label:hover {
+      border-color: var(--primary-light);
+      background: #eef2ff;
+      transform: translateX(4px);
+      box-shadow: 0 3px 12px rgba(99, 102, 241, 0.15);
+    }
+
+    .opt-label input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .opt-radio-custom {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #c7d2fe;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s;
+      flex-shrink: 0;
+    }
+
+    .opt-radio-custom::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.2s;
+    }
+
+    .opt-label input:checked~.opt-radio-custom {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .opt-label input:checked~.opt-radio-custom::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .opt-label input:checked~.opt-content .opt-text {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .opt-label:has(input:checked) {
+      border-color: var(--primary);
+      background: linear-gradient(90deg, #eef2ff, #f5f3ff);
+      box-shadow: 0 3px 14px rgba(99, 102, 241, 0.18);
+    }
+
+    .opt-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: #eef2ff;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .opt-label:has(input:checked) .opt-key {
+      background: var(--primary);
+      color: white;
+    }
+
+    .opt-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      transition: color 0.2s;
+    }
+
+    /* ---- FOOTER ---- */
+    .footer {
+      padding: 20px 36px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      background: var(--surface2);
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      letter-spacing: 0.01em;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .btn-prev {
+      background: #eef2ff;
+      color: var(--primary);
+      border: 2px solid #c7d2fe;
+    }
+
+    .btn-prev:not(:disabled):hover {
+      background: #e0e7ff;
+      transform: translateX(-3px);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-next:not(:disabled):hover {
+      transform: translateX(3px);
+      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-result {
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
+      color: white;
+      box-shadow: 0 4px 20px rgba(236, 72, 153, 0.4);
+      font-size: 0.95rem;
+    }
+
+    .btn-result:not(:disabled):hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 28px rgba(236, 72, 153, 0.5);
+    }
+
+    .page-info {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .page-info strong {
+      color: var(--primary);
+    }
+
+    /* ---- RESULT SCREEN ---- */
+    .result-screen {
+      display: none;
+      padding: 0;
+    }
+
+    .result-hero {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+      padding: 40px 36px 32px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .result-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 160px;
+      height: 160px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .result-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes bounceIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .result-hero h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .result-hero p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .result-body {
+      padding: 32px 36px 36px;
+    }
+
+    .result-top {
+      margin-bottom: 28px;
+    }
+
+    .result-top-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+
+    .group-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .group-card {
+      background: var(--surface2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.5s forwards;
+    }
+
+    .group-card:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .group-card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .group-card:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .group-card:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+
+    .group-card:nth-child(5) {
+      animation-delay: 0.5s;
+    }
+
+    .group-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+      border-color: #a5b4fc;
+    }
+
+    .group-card.top {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+      grid-column: span 2;
+    }
+
+    .group-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .group-icon {
+      font-size: 1.4rem;
+    }
+
+    .group-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .group-score-badge {
+      margin-left: auto;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .group-card.top .group-score-badge {
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
+    }
+
+    .group-bar-track {
+      height: 6px;
+      background: #e0e7ff;
+      border-radius: 100px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .group-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--primary), #8b5cf6);
+      transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .group-card.top .group-bar-fill {
+      background: linear-gradient(90deg, #ec4899, #f59e0b);
+    }
+
+    .group-desc {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .result-jobs {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      color: white;
+    }
+
+    .result-jobs h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      margin-bottom: 12px;
+    }
+
+    .jobs-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .job-tag {
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c7d2fe;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+    }
+
+    .result-footer {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .btn-restart {
+      background: #eef2ff;
+      color: var(--primary);
+      border: 2px solid #c7d2fe;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-restart:hover {
+      background: #e0e7ff;
+      transform: scale(1.02);
+    }
+
+    .btn-share {
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: white;
+      flex: 1;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-share:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.5);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e1b4b;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 48px;
+      }
+
+      .header {
+        padding: 24px 20px 20px;
+      }
+
+      .header h1 {
+        font-size: 1.3rem;
+      }
+
+      .progress-wrap {
+        padding: 14px 20px;
+      }
+
+      .question-area {
+        padding: 20px;
+      }
+
+      .footer {
+        padding: 16px 20px 20px;
+      }
+
+      .group-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .group-card.top {
+        grid-column: span 1;
+      }
+
+      .result-body {
+        padding: 20px;
+      }
+
+      .result-hero {
+        padding: 28px 20px 24px;
+      }
+
+      .opt-text {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .btn {
+        padding: 11px 16px;
+        font-size: 0.85rem;
+      }
+
+      .opt-label {
+        padding: 9px 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="mainCard">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-badge">✨ Trắc nghiệm định hướng</div>
+      <h1>Khám Phá Nghề Nghiệp Phù Hợp Với Bạn</h1>
+      <div class="header-meta">
+        <span>📋 35 câu hỏi</span>
+        <span>⏱️ 5–7 phút</span>
+        <span>🎯 4 nhóm phân tích</span>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-header">
+        <span class="progress-label">Tiến trình</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+      <div class="step-dots" id="stepDots">
+        <div class="step-dot active" id="dot0"></div>
+        <div class="step-dot" id="dot1"></div>
+        <div class="step-dot" id="dot2"></div>
+        <div class="step-dot" id="dot3"></div>
+      </div>
+    </div>
+
+    <!-- QUESTION AREA -->
+    <div class="question-area" id="questionArea"></div>
+
+    <!-- FOOTER -->
+    <div class="footer" id="quizFooter">
+      <button class="btn btn-prev" id="prevBtn" onclick="goPage(-1)" disabled>
+        ← Trước
+      </button>
+      <span class="page-info" id="pageInfo"><strong>Trang 1</strong> / 4</span>
+      <button class="btn btn-next" id="nextBtn" onclick="goPage(1)">
+        Tiếp →
+      </button>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="result-screen" id="resultScreen">
+      <div class="result-hero">
+        <div class="result-emoji">🎉</div>
+        <h2>Kết quả của bạn</h2>
+        <p>Dựa trên 35 câu trả lời, đây là phân tích định hướng nghề nghiệp của bạn</p>
+      </div>
+      <div class="result-body" id="resultBody"></div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ============================
+    //  DATA
+    // ============================
+    const questions = [
+      // Nhóm Sáng Tạo (C - Creative): Q1-3, Q28, Q31, Q32
+      // Nhóm Lãnh Đạo (E - Enterprising): Q4-6, Q33, Q34
+      // Nhóm Trật Tự (C - Conventional): Q7-9, Q35
+      // Nhóm Hỗ Trợ (S - Social): Q10-12, Q25, Q26, Q27
+      // Nhóm Kỹ Thuật (R - Realistic): Q13-14
+      // Nhóm Tư Duy (I - Investigative): Q15-17
+      // Nhóm Giá Trị (Values): Q18-22
+      // Nhóm Tính Cách (Personality): Q23-24
+
+      { text: "Tôi thích dành thời gian để thiết kế ứng dụng, đồ họa, video hoặc tạo nội dung sáng tạo.", group: "creative" },        // 1
+      { text: "Tôi cảm thấy hào hứng khi thử nghiệm những ý tưởng mới dù chưa chắc chắn sẽ thành công.", group: "creative" },        // 2
+      { text: "Tôi thích viết lách, vẽ tranh, chụp ảnh hoặc sáng tác theo phong cách riêng của mình.", group: "creative" },           // 3
+      { text: "Tôi thích dẫn dắt nhóm và thuyết phục mọi người thực hiện ý tưởng của mình.", group: "leader" },                      // 4
+      { text: "Tôi cảm thấy động lực khi đạt được thành tích cao và được người khác công nhận.", group: "leader" },                   // 5
+      { text: "Tôi thích tổ chức sự kiện, gây quỹ hoặc bán hàng.", group: "leader" },                                               // 6
+      { text: "Tôi cảm thấy thoải mái khi làm việc theo quy trình rõ ràng và ổn định.", group: "order" },                           // 7
+      { text: "Tôi thường kiểm tra lỗi cẩn thận và hoàn thành công việc đúng hạn.", group: "order" },                               // 8
+      { text: "Tôi thích làm bảng tính chi tiết, lập kế hoạch và quản lý dữ liệu.", group: "order" },                               // 9
+      { text: "Tôi thường dừng lại để lắng nghe và hỗ trợ bạn bè khi họ gặp khó khăn.", group: "social" },                         // 10
+      { text: "Tôi thích tham gia tình nguyện hoặc hoạt động giúp đỡ cộng đồng.", group: "social" },                               // 11
+      { text: "Tôi cảm thấy ý nghĩa khi làm việc giúp đỡ nhiều người hoặc cải thiện xã hội.", group: "social" },                   // 12
+      { text: "Tôi thích sửa chữa máy móc, lắp ráp đồ dùng hoặc làm việc với tay chân.", group: "technical" },                     // 13
+      { text: "Tôi thích làm việc ngoài trời với dụng cụ hoặc máy móc.", group: "technical" },                                      // 14
+      { text: "Tôi thích phân tích dữ liệu hoặc tìm hiểu nguyên nhân gốc rễ của vấn đề.", group: "analyst" },                      // 15
+      { text: "Tôi thích đọc sách hoặc nghiên cứu vấn đề phức tạp.", group: "analyst" },                                           // 16
+      { text: "Tôi thích học những kiến thức hoặc kỹ năng hoàn toàn mới lạ.", group: "analyst" },                                  // 17
+      { text: "Tôi coi trọng việc được tự do quyết định cách làm việc theo ý mình.", group: "creative" },                          // 18
+      { text: "Tôi muốn công việc mang lại thu nhập tốt và cơ hội thăng tiến rõ ràng.", group: "leader" },                         // 19
+      { text: "Tôi coi trọng sự ổn định và an ninh lâu dài trong công việc.", group: "order" },                                     // 20
+      { text: "Tôi quan tâm đến việc giữ gìn truyền thống gia đình và tuân thủ quy tắc xã hội.", group: "order" },                 // 21
+      { text: "Tôi muốn công việc của mình đóng góp cho cộng đồng hoặc đất nước.", group: "social" },                              // 22
+      { text: "Tôi là người năng động và thích gặp gỡ, nói chuyện với nhiều người.", group: "leader" },                            // 23
+      { text: "Tôi hay lo lắng và dễ stress khi có thay đổi lớn.", group: "order" },                                                // 24
+      { text: "Tôi thường hy sinh thời gian cá nhân để giúp đỡ đồng nghiệp hoặc bạn bè.", group: "social" },                      // 25
+      { text: "Tôi thích thử thách bản thân và trải nghiệm phiêu lưu.", group: "creative" },                                       // 26
+      { text: "Tôi thường quên thời gian khi làm việc sáng tạo hoặc giúp đỡ người khác.", group: "creative" },                     // 27
+      { text: "Tôi tự tin nhất ở kỹ năng sáng tạo, thiết kế hoặc viết lách.", group: "creative" },                                 // 28
+      { text: "Tôi muốn đóng góp cho lĩnh vực giáo dục, môi trường hoặc công nghệ hỗ trợ xã hội.", group: "social" },             // 29
+      { text: "Tôi sẵn sàng học thêm kỹ năng để kiếm tiền từ những điều mình đam mê.", group: "creative" },                       // 30
+      { text: "Tôi thích công việc cho phép thể hiện ý tưởng cá nhân một cách tự do.", group: "creative" },                        // 31
+      { text: "Tôi thấy hạnh phúc khi thấy người khác tiến bộ nhờ sự giúp đỡ của mình.", group: "social" },                       // 32
+      { text: "Tôi thích công việc có cơ hội cạnh tranh và thăng tiến nhanh.", group: "leader" },                                  // 33
+      { text: "Tôi cảm thấy thoải mái nhất khi mọi thứ diễn ra theo kế hoạch rõ ràng.", group: "order" },                         // 34
+      { text: "Tôi mong muốn sự nghiệp tương lai của mình mang lại cả ý nghĩa cá nhân lẫn lợi ích cho xã hội.", group: "social" } // 35
+    ];
+
+    const groupInfo = {
+      creative: {
+        name: "Sáng Tạo & Nghệ Thuật",
+        icon: "🎨",
+        desc: "Bạn có tư duy sáng tạo vượt trội, đam mê biểu đạt ý tưởng qua nhiều hình thức nghệ thuật và thiết kế khác nhau.",
+        jobs: ["Nhà thiết kế đồ họa", "Content Creator", "UX/UI Designer", "Nhiếp ảnh gia", "Biên kịch", "Marketing sáng tạo"]
+      },
+      leader: {
+        name: "Lãnh Đạo & Kinh Doanh",
+        icon: "🚀",
+        desc: "Bạn có năng khiếu lãnh đạo, thích cạnh tranh và xây dựng ảnh hưởng. Môi trường kinh doanh năng động phù hợp với bạn.",
+        jobs: ["Quản lý dự án", "Doanh nhân", "Kinh doanh bán hàng", "PR & Truyền thông", "Chuyên viên chiến lược"]
+      },
+      social: {
+        name: "Hỗ Trợ & Cộng Đồng",
+        icon: "🤝",
+        desc: "Bạn có trái tim ấm áp và thiên hướng giúp đỡ người khác. Bạn tìm thấy ý nghĩa sâu sắc khi đóng góp cho cộng đồng.",
+        jobs: ["Giáo viên / Giảng viên", "Tư vấn tâm lý", "Công tác xã hội", "Nhân sự (HR)", "NGO / Phi lợi nhuận", "Y tế cộng đồng"]
+      },
+      order: {
+        name: "Tổ Chức & Hành Chính",
+        icon: "📊",
+        desc: "Bạn coi trọng sự ngăn nắp, quy trình và độ chính xác. Bạn làm việc tốt nhất trong môi trường có cấu trúc rõ ràng.",
+        jobs: ["Kế toán / Tài chính", "Hành chính – Văn phòng", "Quản lý chất lượng", "Luật sư / Pháp chế", "Ngân hàng"]
+      },
+      analyst: {
+        name: "Phân Tích & Nghiên Cứu",
+        icon: "🔬",
+        desc: "Bạn thích tư duy logic, nghiên cứu chuyên sâu và giải quyết vấn đề phức tạp bằng dữ liệu và bằng chứng.",
+        jobs: ["Data Analyst", "Nghiên cứu viên", "Kỹ sư phần mềm", "Chuyên gia AI/ML", "Bác sĩ / Dược sĩ", "Nhà khoa học"]
+      },
+      technical: {
+        name: "Kỹ Thuật & Thực Hành",
+        icon: "🔧",
+        desc: "Bạn có tư duy thực tiễn và khéo léo tay nghề. Bạn thích làm việc trực tiếp với máy móc, công cụ và vật liệu.",
+        jobs: ["Kỹ sư cơ khí", "Kỹ thuật viên", "Kiến trúc sư", "Lập trình viên", "Kỹ sư xây dựng", "Thợ điện tử"]
+      }
+    };
+
+    // Pages: 10-10-10-5
+    const pages = [
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+      [20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+      [30, 31, 32, 33, 34]
+    ];
+
+    let currentPage = 0;
+    let answers = new Array(35).fill(null);
+
+    // ============================
+    //  RENDER
+    // ============================
+    function renderPage() {
+      const area = document.getElementById('questionArea');
+      const qIdxs = pages[currentPage];
+      const pageStart = pages.slice(0, currentPage).reduce((s, p) => s + p.length, 0);
+
+      let html = `
+        <div class="page-label">
+          📄 Trang \${currentPage + 1} / \${pages.length} &nbsp;·&nbsp; Câu \${pageStart + 1}–\${pageStart + qIdxs.length}
+        </div>
+        <div class="questions-list" id="qList">
+      `;
+
+      qIdxs.forEach((qi, localIdx) => {
+        const q = questions[qi];
+        const ans = answers[qi];
+        const answeredClass = ans !== null ? 'answered' : '';
+        html += `
+          <div class="q-item \${answeredClass}" id="qitem-\${qi}">
+            <div class="q-header">
+              <div class="q-num">\${qi + 1}</div>
+              <div class="q-text">\${q.text}</div>
+            </div>
+            <div class="options-row">
+              \${buildOption(qi, 4, 'A', 'Rất giống tôi')}
+              \${buildOption(qi, 3, 'B', 'Khá giống tôi')}
+              \${buildOption(qi, 2, 'C', 'Hơi giống tôi')}
+              \${buildOption(qi, 1, 'D', 'Không giống tôi')}
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      area.innerHTML = html;
+      updateNav();
+      updateProgress();
+    }
+
+    function buildOption(qi, score, key, label) {
+      const checked = answers[qi] === score ? 'checked' : '';
+      return `
+        <label class="opt-label" for="q\${qi}_s\${score}">
+          <input type="radio" id="q\${qi}_s\${score}" name="q\${qi}" value="\${score}" \${checked}
+            onchange="saveAnswer(\${qi}, \${score})">
+          <div class="opt-radio-custom"></div>
+          <div class="opt-content">
+            <span class="opt-key">\${key}</span>
+            <span class="opt-text">\${label}</span>
+          </div>
+        </label>
+      `;
+    }
+
+    function saveAnswer(qi, score) {
+      answers[qi] = score;
+      const item = document.getElementById(\`qitem-\${qi}\`);
+      if (item) item.classList.add('answered');
+      updateProgress();
+      checkPageDone();
+    }
+
+    function checkPageDone() {
+      const qIdxs = pages[currentPage];
+      const allDone = qIdxs.every(i => answers[i] !== null);
+      if (allDone) {
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) { nextBtn.style.animation = 'pulse 0.4s ease'; }
+      }
+    }
+
+    // ============================
+    //  NAVIGATION
+    // ============================
+    function goPage(dir) {
+      const newPage = currentPage + dir;
+      if (newPage < 0 || newPage >= pages.length) return;
+
+      // Warn if unanswered on current page (going forward)
+      if (dir > 0) {
+        const unanswered = pages[currentPage].filter(i => answers[i] === null);
+        if (unanswered.length > 0) {
+          showToast(\`⚠️ Bạn còn \${unanswered.length} câu chưa trả lời trên trang này\`);
+          // Highlight unanswered
+          unanswered.forEach(qi => {
+            const el = document.getElementById(\`qitem-\${qi}\`);
+            if (el) {
+              el.style.borderColor = '#fca5a5';
+              el.style.background = '#fff5f5';
+              setTimeout(() => {
+                el.style.borderColor = '';
+                el.style.background = '';
+              }, 2000);
+            }
+          });
+          return;
+        }
+      }
+
+      currentPage = newPage;
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNav() {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pageInfo = document.getElementById('pageInfo');
+      const isLast = currentPage === pages.length - 1;
+
+      prevBtn.disabled = currentPage === 0;
+
+      if (isLast) {
+        nextBtn.textContent = '';
+        nextBtn.innerHTML = '🏆 Xem kết quả';
+        nextBtn.className = 'btn btn-result';
+        nextBtn.onclick = showResult;
+      } else {
+        nextBtn.innerHTML = 'Tiếp →';
+        nextBtn.className = 'btn btn-next';
+        nextBtn.onclick = () => goPage(1);
+      }
+
+      pageInfo.innerHTML = \`<strong>Trang \${currentPage + 1}</strong> / \${pages.length}\`;
+
+      // Step dots
+      for (let i = 0; i < pages.length; i++) {
+        const dot = document.getElementById(\`dot\${i}\`);
+        if (!dot) continue;
+        dot.className = 'step-dot';
+        if (i < currentPage) dot.classList.add('done');
+        else if (i === currentPage) dot.classList.add('active');
+      }
+    }
+
+    function updateProgress() {
+      const answered = answers.filter(a => a !== null).length;
+      const pct = Math.round((answered / 35) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressPct').textContent = pct + '%';
+    }
+
+    // ============================
+    //  RESULT
+    // ============================
+    function showResult() {
+      // Check if any unanswered on last page
+      const unanswered = pages[currentPage].filter(i => answers[i] === null);
+      if (unanswered.length > 0) {
+        showToast(\`⚠️ Bạn còn \${unanswered.length} câu chưa trả lời\`);
+        unanswered.forEach(qi => {
+          const el = document.getElementById(\`qitem-\${qi}\`);
+          if (el) {
+            el.style.borderColor = '#fca5a5';
+            el.style.background = '#fff5f5';
+            setTimeout(() => { el.style.borderColor = ''; el.style.background = ''; }, 2000);
+          }
+        });
+        return;
+      }
+
+      // Calculate scores per group
+      const scores = {};
+      const counts = {};
+      questions.forEach((q, i) => {
+        const g = q.group;
+        if (!scores[g]) { scores[g] = 0; counts[g] = 0; }
+        scores[g] += (answers[i] || 0);
+        counts[g]++;
+      });
+
+      // Normalize to percentage
+      const normalized = {};
+      Object.keys(scores).forEach(g => {
+        normalized[g] = Math.round((scores[g] / (counts[g] * 4)) * 100);
+      });
+
+      // Sort groups by score
+      const sorted = Object.keys(normalized).sort((a, b) => normalized[b] - normalized[a]);
+
+      // Build result HTML
+      let cardsHtml = '';
+      sorted.forEach((g, idx) => {
+        const info = groupInfo[g];
+        const pct = normalized[g];
+        const isTop = idx === 0;
+        cardsHtml += \`
+          <div class="group-card \${isTop ? 'top' : ''}">
+            <div class="group-card-header">
+              <span class="group-icon">\${info.icon}</span>
+              <span class="group-name">\${info.name} \${isTop ? '🥇' : ''}</span>
+              <span class="group-score-badge">\${pct}%</span>
+            </div>
+            <div class="group-bar-track">
+              <div class="group-bar-fill" style="width: 0%" data-w="\${pct}"></div>
+            </div>
+            <p class="group-desc">\${info.desc}</p>
+          </div>
+        \`;
+      });
+
+      const top = sorted[0];
+      const topInfo = groupInfo[top];
+
+      const jobTags = topInfo.jobs.map(j => \`<span class="job-tag">💼 \${j}</span>\`).join('');
+
+      document.getElementById('resultBody').innerHTML = \`
+        <div class="result-top">
+          <div class="result-top-label">📊 Điểm số theo nhóm định hướng</div>
+          <div class="group-cards">\${cardsHtml}</div>
+        </div>
+        <div class="result-jobs">
+          <h3>🎯 Nghề nghiệp phù hợp hàng đầu (\${topInfo.name})</h3>
+          <div class="jobs-tags">\${jobTags}</div>
+        </div>
+        <div class="result-footer">
+          <button class="btn btn-restart" onclick="restart()">🔄 Làm lại</button>
+          <button class="btn btn-share" onclick="copyResult()">📋 Sao chép kết quả</button>
+        </div>
+      \`;
+
+      // Show result, hide quiz
+      document.getElementById('questionArea').style.display = 'none';
+      document.getElementById('quizFooter').style.display = 'none';
+      document.getElementById('progressWrap').style.display = 'none';
+      document.getElementById('resultScreen').style.display = 'block';
+
+      // Animate bars
+      setTimeout(() => {
+        document.querySelectorAll('.group-bar-fill').forEach(el => {
+          el.style.transition = 'width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          el.style.width = el.getAttribute('data-w') + '%';
+        });
+      }, 100);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyResult() {
+      const lines = ['📊 Kết quả Trắc Nghiệm Định Hướng Nghề Nghiệp\\n'];
+      const scores = {};
+      const counts = {};
+      questions.forEach((q, i) => {
+        const g = q.group;
+        if (!scores[g]) { scores[g] = 0; counts[g] = 0; }
+        scores[g] += (answers[i] || 0);
+        counts[g]++;
+      });
+      Object.keys(scores).sort((a, b) => (scores[b] / counts[b]) - (scores[a] / counts[a])).forEach(g => {
+        const info = groupInfo[g];
+        const pct = Math.round((scores[g] / (counts[g] * 4)) * 100);
+        lines.push(\`\${info.icon} \${info.name}: \${pct}%\`);
+      });
+      navigator.clipboard.writeText(lines.join('\\n')).then(() => showToast('✅ Đã sao chép kết quả!'));
+    }
+
+    function restart() {
+      currentPage = 0;
+      answers = new Array(35).fill(null);
+      document.getElementById('questionArea').style.display = '';
+      document.getElementById('quizFooter').style.display = '';
+      document.getElementById('progressWrap').style.display = '';
+      document.getElementById('resultScreen').style.display = 'none';
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================
+    //  TOAST
+    // ============================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ============================
+    //  INIT
+    // ============================
+    renderPage();
+  </script>
+</body>
+
+</html>
